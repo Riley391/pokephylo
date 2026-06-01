@@ -1,0 +1,547 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poképhylo — Tree Editor</title>
+<style>
+  :root{
+    --paper:#f4efe3; --paper-2:#ece4d2; --ink:#2b2620; --ink-soft:#6b6150;
+    --line:#d4c9b2; --line-2:#c2b698; --accent:#3f6b4c; --accent-2:#2f5239;
+    --warn:#a8472b; --chip:#ffffff;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:
+      radial-gradient(circle at 12% 18%, #faf6ec 0, transparent 55%),
+      repeating-linear-gradient(0deg,transparent 0 27px,#0000000a 27px 28px),
+      var(--paper);
+    color:var(--ink); font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{display:grid;grid-template-rows:auto 1fr;height:100vh}
+  header{
+    display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
+    padding:14px 22px;border-bottom:2px solid var(--line-2);
+    background:linear-gradient(180deg,#fbf8f0,transparent);
+  }
+  header h1{font-size:23px;margin:0;letter-spacing:.3px;font-weight:600}
+  header .sub{font-family:var(--mono);font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:1.5px}
+  .toolbar{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .stat{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+  .stat b{color:var(--ink)}
+  .ok{color:var(--accent-2)} .bad{color:var(--warn)}
+
+  button,select,input{font-family:var(--mono);font-size:13px;color:var(--ink)}
+  .btn{
+    border:1.5px solid var(--ink);background:var(--paper);padding:7px 12px;
+    cursor:pointer;border-radius:2px;transition:.12s;letter-spacing:.3px;
+  }
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.primary{background:var(--accent);border-color:var(--accent-2);color:#fff}
+  .btn.primary:hover{background:var(--accent-2)}
+  .btn.danger:hover{background:var(--warn);border-color:var(--warn)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+
+  main{display:grid;grid-template-columns:380px 1fr;min-height:0}
+  .panel{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .left{border-right:2px solid var(--line-2);background:#0000000a}
+
+  .section-label{
+    font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--ink-soft);padding:12px 18px 6px;
+  }
+  form.entry{padding:4px 18px 14px;display:grid;gap:9px}
+  .field{display:grid;gap:3px}
+  .field label{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft)}
+  .field .hint{font-family:var(--mono);font-size:9.5px;color:var(--line-2)}
+  .field input,.field select{
+    border:1px solid var(--line-2);background:#fff;padding:7px 9px;border-radius:2px;width:100%;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .form-actions{display:flex;gap:8px;margin-top:4px}
+  .err{font-family:var(--mono);font-size:11px;color:var(--warn);min-height:14px}
+
+  .listwrap{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .search{margin:10px 18px;}
+  .search input{width:100%;border:1px solid var(--line-2);background:#fff;padding:6px 9px;border-radius:2px}
+  .nodelist{flex:1;overflow:auto;padding:0 10px 14px}
+  .nrow{
+    display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:3px;cursor:pointer;
+    border:1px solid transparent;
+  }
+  .nrow:hover{background:#fff;border-color:var(--line)}
+  .nrow.sel{background:#fff;border-color:var(--accent)}
+  .swatch{width:13px;height:13px;border-radius:3px;flex:none;border:1px solid #0003}
+  .nrow .nm{font-family:var(--serif);font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nrow .meta{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+  .nrow.conn .nm{font-style:italic;color:var(--ink-soft)}
+  .badge{font-family:var(--mono);font-size:9px;padding:1px 5px;border-radius:8px;border:1px solid var(--line-2)}
+
+  .right{background:
+    radial-gradient(circle at 80% 90%, #ffffff66 0, transparent 60%);}
+  .canvas-tools{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .canvas-tools label{font-family:var(--mono);font-size:11px;color:var(--ink-soft);display:flex;gap:5px;align-items:center;cursor:pointer}
+  #stage{flex:1;overflow:auto;position:relative}
+  #stage svg{display:block}
+  .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-soft);font-family:var(--mono);font-size:13px;text-align:center;padding:30px}
+  .validation{padding:8px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;max-height:120px;overflow:auto}
+  .validation .vline{color:var(--warn);padding:1px 0}
+  .validation .clean{color:var(--accent-2)}
+  input[type=file]{display:none}
+  .ghost{font-family:var(--mono);font-size:10px;color:var(--ink-soft)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Poképhylo</h1>
+    <span class="sub">Phylogeny&nbsp;CSV&nbsp;Editor</span>
+    <div class="toolbar">
+      <span class="stat"><b id="count">0</b> nodes</span>
+      <span class="stat" id="vstat">—</span>
+      <button class="btn" id="importBtn">Import CSV</button>
+      <button class="btn" id="sampleBtn">Load sample</button>
+      <button class="btn primary" id="exportBtn">Export nodes.csv</button>
+      <input type="file" id="file" accept=".csv,text/csv">
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: data entry -->
+    <section class="panel left">
+      <div class="section-label" id="formMode">Add node</div>
+      <form class="entry" id="form" autocomplete="off">
+        <div class="row2">
+          <div class="field">
+            <label>id *</label>
+            <input id="f_id" placeholder="charmander" spellcheck="false">
+            <span class="hint">unique key; PokéAPI slug recommended</span>
+          </div>
+          <div class="field">
+            <label>kind</label>
+            <select id="f_kind">
+              <option value="pokemon">pokemon</option>
+              <option value="connector">connector (clade)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>label *</label>
+          <input id="f_label" placeholder="Charmander" spellcheck="false">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>type</label>
+            <select id="f_type"></select>
+          </div>
+          <div class="field">
+            <label>parent</label>
+            <select id="f_parent"></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>dex</label>
+            <input id="f_dex" placeholder="4" inputmode="numeric">
+            <span class="hint">sprite auto-fetched by number</span>
+          </div>
+          <div class="field">
+            <label>sprite override</label>
+            <input id="f_sprite" placeholder="(url or filename)" spellcheck="false">
+          </div>
+        </div>
+        <div class="err" id="formErr"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="saveBtn">Add node</button>
+          <button type="button" class="btn" id="clearBtn">Clear</button>
+          <button type="button" class="btn danger" id="delBtn" style="display:none;margin-left:auto">Delete</button>
+        </div>
+      </form>
+
+      <div class="listwrap">
+        <div class="search"><input id="search" placeholder="filter nodes…" spellcheck="false"></div>
+        <div class="nodelist" id="nodelist"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: live tree -->
+    <section class="panel right">
+      <div class="canvas-tools">
+        <label>orientation
+          <select id="orient" style="border:1px solid var(--line-2);background:#fff;border-radius:2px;padding:3px 5px">
+            <option value="BT">bottom-up</option>
+            <option value="TB">top-down</option>
+            <option value="LR">left→right</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="showSprites"> sprites</label>
+        <span class="ghost" id="rootnote"></span>
+      </div>
+      <div id="stage"><div class="empty" id="emptyMsg">No nodes yet.<br>Add one on the left, or “Load sample”.</div></div>
+      <div class="validation" id="validation"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+/* ---- type palette (mirrors build_tree3.py) ---- */
+const TYPE_COLORS={normal:"#A8A77A",fire:"#EE8130",water:"#6390F0",electric:"#F7D02C",
+grass:"#7AC74C",ice:"#96D9D6",fighting:"#C22E28",poison:"#A33EA1",ground:"#E2BF65",
+flying:"#A98FF3",psychic:"#F95587",bug:"#A6B91A",rock:"#B6A136",ghost:"#735797",
+dragon:"#6F35FC",dark:"#705746",steel:"#B7B7CE",fairy:"#D685AD"};
+const DEFAULT_COLOR="#9DA0A8";
+const CONN_FILL="#EFEADC",CONN_BORDER="#B6BCC8",CONN_TEXT="#6b6150";
+const SPRITE_URL=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+const COLS=["id","label","type","parent","kind","dex","sprite"];
+
+/* ---- state ---- */
+let nodes=[];            // [{id,label,type,parent,kind,dex,sprite}]
+let editingId=null;      // id currently loaded in form (null = adding)
+
+/* ---- helpers ---- */
+const $=s=>document.querySelector(s);
+const byId=id=>nodes.find(n=>n.id===id);
+function lum(hex){const h=hex.replace('#','');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return(0.299*r+0.587*g+0.114*b)/255;}
+function textColor(hex){return lum(hex)>0.6?'#1a1a1a':'#ffffff';}
+function fillFor(n){return n.kind==='connector'?CONN_FILL:(TYPE_COLORS[(n.type||'').toLowerCase()]||DEFAULT_COLOR);}
+
+/* ---- populate selects ---- */
+function initSelects(){
+  const t=$('#f_type'); t.innerHTML='<option value="">(none)</option>'+
+    Object.keys(TYPE_COLORS).map(k=>`<option>${k}</option>`).join('');
+}
+function refreshParentSelect(){
+  const sel=$('#f_parent'); const cur=sel.value;
+  const opts=['<option value="">(root / none)</option>'];
+  nodes.slice().sort((a,b)=>a.label.localeCompare(b.label)).forEach(n=>{
+    if(n.id===editingId)return; // can't parent to self
+    opts.push(`<option value="${n.id}">${n.label} · ${n.id}</option>`);
+  });
+  sel.innerHTML=opts.join(''); sel.value=cur;
+}
+
+/* ---- CSV ---- */
+function parseCSV(text){
+  const rows=[];let i=0,field='',row=[],q=false;
+  const pushF=()=>{row.push(field);field='';};
+  const pushR=()=>{rows.push(row);row=[];};
+  while(i<text.length){const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;}else q=false;} else field+=c; }
+    else{ if(c==='"')q=true; else if(c===',')pushF(); else if(c==='\n'){pushF();pushR();} else if(c==='\r'){} else field+=c; }
+    i++;
+  }
+  if(field.length||row.length){pushF();pushR();}
+  return rows.filter(r=>r.length&&!(r.length===1&&r[0]==='')); }
+
+function loadCSVText(text){
+  const rows=parseCSV(text); if(!rows.length)return;
+  const head=rows[0].map(h=>h.trim().toLowerCase());
+  const idx=Object.fromEntries(COLS.map(c=>[c,head.indexOf(c)]));
+  if(idx.id<0||idx.label<0){alert("CSV needs at least 'id' and 'label' columns.");return;}
+  nodes=rows.slice(1).map(r=>({
+    id:(r[idx.id]||'').trim(), label:(r[idx.label]||'').trim(),
+    type:idx.type>=0?(r[idx.type]||'').trim():'',
+    parent:idx.parent>=0?(r[idx.parent]||'').trim():'',
+    kind:idx.kind>=0?((r[idx.kind]||'pokemon').trim()||'pokemon'):'pokemon',
+    dex:idx.dex>=0?(r[idx.dex]||'').trim():'',
+    sprite:idx.sprite>=0?(r[idx.sprite]||'').trim():'',
+  })).filter(n=>n.id);
+  clearForm(); renderAll();
+}
+function toCSV(){
+  const esc=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  return COLS.join(',')+'\n'+nodes.map(n=>COLS.map(c=>esc(n[c])).join(',')).join('\n')+'\n';
+}
+function download(name,text){
+  const b=new Blob([text],{type:'text/csv'});const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
+}
+
+/* ---- form ---- */
+function clearForm(){
+  editingId=null;
+  ['f_id','f_label','f_dex','f_sprite'].forEach(i=>$('#'+i).value='');
+  $('#f_type').value=''; $('#f_parent').value=''; $('#f_kind').value='pokemon';
+  $('#formMode').textContent='Add node';
+  $('#saveBtn').textContent='Add node';
+  $('#delBtn').style.display='none';
+  $('#formErr').textContent='';
+  refreshParentSelect();
+}
+function loadIntoForm(id){
+  const n=byId(id); if(!n)return;
+  editingId=id;
+  $('#f_id').value=n.id; $('#f_label').value=n.label; $('#f_type').value=n.type||'';
+  $('#f_kind').value=n.kind||'pokemon'; $('#f_dex').value=n.dex||''; $('#f_sprite').value=n.sprite||'';
+  refreshParentSelect(); $('#f_parent').value=n.parent||'';
+  $('#formMode').textContent='Editing · '+n.id;
+  $('#saveBtn').textContent='Update node';
+  $('#delBtn').style.display='inline-block';
+  $('#formErr').textContent='';
+  renderList();
+}
+function submitForm(e){
+  e.preventDefault();
+  const v={
+    id:$('#f_id').value.trim(), label:$('#f_label').value.trim(),
+    type:$('#f_type').value.trim(), parent:$('#f_parent').value.trim(),
+    kind:$('#f_kind').value.trim()||'pokemon', dex:$('#f_dex').value.trim(),
+    sprite:$('#f_sprite').value.trim(),
+  };
+  const err=$('#formErr');
+  if(!v.id){err.textContent='id is required';return;}
+  if(!v.label){err.textContent='label is required';return;}
+  if(/[\s",]/.test(v.id)){err.textContent='id cannot contain spaces, quotes or commas';return;}
+  const clash=byId(v.id);
+  if(clash && v.id!==editingId){err.textContent='id already exists';return;}
+  if(v.parent===v.id){err.textContent='a node cannot be its own parent';return;}
+
+  if(editingId && v.id!==editingId){
+    // id renamed: repoint children
+    nodes.forEach(n=>{if(n.parent===editingId)n.parent=v.id;});
+    const i=nodes.findIndex(n=>n.id===editingId); nodes[i]=v;
+  }else if(editingId){
+    const i=nodes.findIndex(n=>n.id===editingId); nodes[i]=v;
+  }else{
+    nodes.push(v);
+  }
+  const keep=v.id;
+  clearForm(); renderAll();
+  // re-select for fast consecutive edits of the same line? no — clear for fast adding.
+}
+function deleteNode(){
+  if(!editingId)return;
+  const kids=nodes.filter(n=>n.parent===editingId);
+  let msg='Delete "'+editingId+'"?';
+  if(kids.length)msg+='\n'+kids.length+' child node(s) will become roots (their parent will be cleared).';
+  if(!confirm(msg))return;
+  nodes.forEach(n=>{if(n.parent===editingId)n.parent='';});
+  nodes=nodes.filter(n=>n.id!==editingId);
+  clearForm(); renderAll();
+}
+
+/* ---- node list ---- */
+function renderList(){
+  const q=$('#search').value.trim().toLowerCase();
+  const wrap=$('#nodelist'); wrap.innerHTML='';
+  const list=nodes.slice().sort((a,b)=>{
+    const da=parseInt(a.dex)||9999, db=parseInt(b.dex)||9999;
+    if(da!==db)return da-db; return a.label.localeCompare(b.label);
+  });
+  list.forEach(n=>{
+    if(q && !(n.id.toLowerCase().includes(q)||n.label.toLowerCase().includes(q)))return;
+    const d=document.createElement('div');
+    d.className='nrow'+(n.id===editingId?' sel':'')+(n.kind==='connector'?' conn':'');
+    const color=fillFor(n);
+    d.innerHTML=`<span class="swatch" style="background:${color}"></span>
+      <span class="nm">${escapeHtml(n.label)}</span>
+      ${n.kind==='connector'?'<span class="badge">clade</span>':''}
+      <span class="meta">${n.dex?'#'+n.dex:n.id}</span>`;
+    d.onclick=()=>loadIntoForm(n.id);
+    wrap.appendChild(d);
+  });
+}
+function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---- validation ---- */
+function validate(){
+  const issues=[];
+  const ids=new Set(); const dup=new Set();
+  nodes.forEach(n=>{if(ids.has(n.id))dup.add(n.id);ids.add(n.id);});
+  dup.forEach(id=>issues.push('duplicate id: '+id));
+  nodes.forEach(n=>{ if(n.parent && !ids.has(n.parent)) issues.push(`"${n.id}" → unknown parent "${n.parent}"`); });
+  // cycles
+  const seenGlobal=new Set();
+  for(const n of nodes){
+    let cur=n, path=new Set(), guard=0;
+    while(cur && cur.parent && guard++<10000){
+      if(path.has(cur.id)){issues.push('cycle involving "'+cur.id+'"');break;}
+      path.add(cur.id); cur=byId(cur.parent);
+    }
+  }
+  const roots=nodes.filter(n=>!n.parent || !ids.has(n.parent));
+  return {issues:[...new Set(issues)],roots};
+}
+
+/* ---- tree layout (forest of strict trees) ---- */
+function computeLayout(){
+  const childmap=new Map();
+  nodes.forEach(n=>childmap.set(n.id,[]));
+  const idset=new Set(nodes.map(n=>n.id));
+  nodes.forEach(n=>{ if(n.parent && idset.has(n.parent)) childmap.get(n.parent).push(n.id); });
+  // stable child order by dex then label
+  for(const arr of childmap.values())
+    arr.sort((a,b)=>{const A=byId(a),B=byId(b);const da=parseInt(A.dex)||9999,db=parseInt(B.dex)||9999;return da!==db?da-db:A.label.localeCompare(B.label);});
+  const roots=nodes.filter(n=>!n.parent||!idset.has(n.parent))
+    .sort((a,b)=>a.label.localeCompare(b.label)).map(n=>n.id);
+  const pos=new Map(); let leafX=0; let maxDepth=0;
+  const visiting=new Set();
+  function dfs(id,depth){
+    if(visiting.has(id)){const x=leafX++;pos.set(id,{x,depth});return x;} // cycle guard
+    visiting.add(id);
+    maxDepth=Math.max(maxDepth,depth);
+    const kids=childmap.get(id)||[];
+    let x;
+    if(!kids.length){x=leafX++;}
+    else{const xs=kids.map(k=>dfs(k,depth+1));x=(xs[0]+xs[xs.length-1])/2;}
+    pos.set(id,{x,depth}); visiting.delete(id); return x;
+  }
+  roots.forEach(r=>{dfs(r,0); leafX+=1;}); // gap between separate trees
+  return {pos,maxDepth,roots,childmap,idset};
+}
+
+function renderTree(){
+  const stage=$('#stage');
+  $('#emptyMsg').style.display=nodes.length?'none':'grid';
+  const old=stage.querySelector('svg'); if(old)old.remove();
+  if(!nodes.length)return;
+
+  const {pos,maxDepth,childmap,idset}=computeLayout();
+  const orient=$('#orient').value;
+  const sprites=$('#showSprites').checked;
+
+  const NW=sprites?86:104, NH=sprites?78:40;     // node box
+  const GAPX=sprites?22:26, GAPY=sprites?54:60;   // gaps
+  const stepX=NW+GAPX, stepY=NH+GAPY;
+
+  // map (x index, depth) -> pixel based on orientation
+  function place(p){
+    const along=p.x*stepX;                 // along the sibling axis
+    const depth=p.depth;
+    if(orient==='TB') return {cx:along+NW/2+30, cy:depth*stepY+NH/2+30};
+    if(orient==='BT') return {cx:along+NW/2+30, cy:(maxDepth-depth)*stepY+NH/2+30};
+    if(orient==='LR') return {cx:depth*stepY+NW/2+30, cy:along+NH/2+30};
+    return {cx:along,cy:depth*stepY};
+  }
+  let maxX=0,maxY=0; const P=new Map();
+  for(const [id,p] of pos){const c=place(p);P.set(id,c);maxX=Math.max(maxX,c.cx);maxY=Math.max(maxY,c.cy);}
+  const W=maxX+NW/2+40, H=maxY+NH/2+40;
+
+  const svgNS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('width',W);svg.setAttribute('height',H);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+
+  // edges
+  nodes.forEach(n=>{
+    if(!n.parent||!idset.has(n.parent))return;
+    const a=P.get(n.parent),b=P.get(n.id); if(!a||!b)return;
+    const path=document.createElementNS(svgNS,'path');
+    let d;
+    if(orient==='LR'){const mx=(a.cx+b.cx)/2;d=`M${a.cx},${a.cy} C${mx},${a.cy} ${mx},${b.cy} ${b.cx},${b.cy}`;}
+    else{const my=(a.cy+b.cy)/2;d=`M${a.cx},${a.cy} C${a.cx},${my} ${b.cx},${my} ${b.cx},${b.cy}`;}
+    path.setAttribute('d',d);path.setAttribute('fill','none');
+    path.setAttribute('stroke','#bdb29a');path.setAttribute('stroke-width','1.6');
+    svg.appendChild(path);
+  });
+
+  // nodes
+  nodes.forEach(n=>{
+    const c=P.get(n.id); if(!c)return;
+    const g=document.createElementNS(svgNS,'g');
+    const fill=fillFor(n), conn=n.kind==='connector';
+    const x=c.cx-NW/2,y=c.cy-NH/2;
+    const rect=document.createElementNS(svgNS,conn?'ellipse':'rect');
+    if(conn){rect.setAttribute('cx',c.cx);rect.setAttribute('cy',c.cy);rect.setAttribute('rx',NW/2);rect.setAttribute('ry',Math.min(NH/2,22));}
+    else{rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width',NW);rect.setAttribute('height',NH);rect.setAttribute('rx',9);}
+    rect.setAttribute('fill',fill);
+    rect.setAttribute('stroke',conn?CONN_BORDER:fill);
+    rect.setAttribute('stroke-width','1.5');
+    if(conn)rect.setAttribute('stroke-dasharray','4 3');
+    g.appendChild(rect);
+
+    if(sprites && !conn && n.dex){
+      const im=document.createElementNS(svgNS,'image');
+      im.setAttributeNS('http://www.w3.org/1999/xlink','href',SPRITE_URL(n.dex));
+      im.setAttribute('href',SPRITE_URL(n.dex));
+      im.setAttribute('x',c.cx-22);im.setAttribute('y',y+4);im.setAttribute('width',44);im.setAttribute('height',44);
+      g.appendChild(im);
+    }
+    const t=document.createElementNS(svgNS,'text');
+    t.setAttribute('x',c.cx);
+    t.setAttribute('y',sprites&&!conn&&n.dex?(y+NH-10):c.cy);
+    t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','middle');
+    t.setAttribute('font-family','ui-monospace,Menlo,monospace');
+    t.setAttribute('font-size',conn?'11':'12');
+    t.setAttribute('font-style',conn?'italic':'normal');
+    t.setAttribute('fill',conn?CONN_TEXT:textColor(fill));
+    t.textContent=n.label;
+    g.appendChild(t);
+
+    g.style.cursor='pointer';
+    g.onclick=()=>loadIntoForm(n.id);
+    svg.appendChild(g);
+  });
+
+  stage.appendChild(svg);
+}
+
+/* ---- validation panel + counts ---- */
+function renderValidation(){
+  const {issues,roots}=validate();
+  $('#count').textContent=nodes.length;
+  const vp=$('#validation');
+  const vs=$('#vstat');
+  if(!nodes.length){vp.innerHTML='';vs.textContent='—';vs.className='stat';}
+  else if(!issues.length){
+    vp.innerHTML='<div class="clean">✓ no structural issues · '+roots.length+' root'+(roots.length===1?'':'s')+'</div>';
+    vs.innerHTML='<span class="ok">✓ valid</span>'; vs.className='stat';
+  }else{
+    vp.innerHTML=issues.map(i=>'<div class="vline">⚠ '+escapeHtml(i)+'</div>').join('');
+    vs.innerHTML='<span class="bad">⚠ '+issues.length+' issue'+(issues.length===1?'':'s')+'</span>'; vs.className='stat';
+  }
+  $('#rootnote').textContent=roots.length>1?('forest: '+roots.length+' separate roots'):(roots.length===1?('root: '+roots[0].label):'');
+}
+
+function renderAll(){refreshParentSelect();renderList();renderTree();renderValidation();autosave();}
+
+/* ---- optional autosave (works only in environments exposing window.storage) ---- */
+async function autosave(){
+  try{ if(window.storage&&window.storage.set) await window.storage.set('pokephylo_csv',toCSV()); }catch(e){}
+}
+async function tryRestore(){
+  try{
+    if(window.storage&&window.storage.get){
+      const r=await window.storage.get('pokephylo_csv');
+      if(r&&r.value){loadCSVText(r.value);return true;}
+    }
+  }catch(e){}
+  return false;
+}
+
+/* ---- sample data ---- */
+const SAMPLE=`id,label,type,parent,kind,dex,sprite
+proto,Proto-Mon,normal,,connector,,
+aqua,Aqua Clade,water,proto,connector,,
+terra,Terra Clade,ground,proto,connector,,
+charmander,Charmander,fire,terra,pokemon,4,
+charmeleon,Charmeleon,fire,charmander,pokemon,5,
+charizard,Charizard,fire,charmeleon,pokemon,6,
+magikarp,Magikarp,water,aqua,pokemon,129,
+gyarados,Gyarados,water,magikarp,pokemon,130,
+dratini,Dratini,dragon,aqua,pokemon,147,
+dragonair,Dragonair,dragon,dratini,pokemon,148,
+dragonite,Dragonite,dragon,dragonair,pokemon,149,
+eevee,Eevee,normal,proto,pokemon,133,
+vaporeon,Vaporeon,water,eevee,pokemon,134,
+jolteon,Jolteon,electric,eevee,pokemon,135,
+flareon,Flareon,fire,eevee,pokemon,136,`;
+
+/* ---- wire up ---- */
+initSelects();
+$('#form').addEventListener('submit',submitForm);
+$('#clearBtn').onclick=clearForm;
+$('#delBtn').onclick=deleteNode;
+$('#search').oninput=renderList;
+$('#orient').onchange=renderTree;
+$('#showSprites').onchange=renderTree;
+$('#exportBtn').onclick=()=>{ if(!nodes.length){alert('Nothing to export yet.');return;} download('nodes.csv',toCSV()); };
+$('#sampleBtn').onclick=()=>{ if(nodes.length&&!confirm('Replace current nodes with the sample?'))return; loadCSVText(SAMPLE); };
+$('#importBtn').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>loadCSVText(r.result);r.readAsText(f);e.target.value='';};
+// dex → auto sprite preview hint handled at render; nothing to do on input.
+
+tryRestore().then(ok=>{ if(!ok){renderAll();} });
+</script>

@@ -1,0 +1,22 @@
+# Sprite cache — regenerated on demand, no need to version
+data/sprite_cache/
+!data/sprite_cache/.gitkeep
+
+# Rendered output
+out/
+*.png
+*.svg
+# ...but keep the committed example renders
+!examples/*.png
+!examples/*.svg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
