@@ -31,6 +31,70 @@ python src/render_tree.py examples/sample_nodes.csv out/my_tree
 python -m http.server 8000   # then visit http://localhost:8000/tools/tree_editor.html
 ```
 
+## Generating the backbone (PokéAPI → CSV)
+
+Don't hand-type the canonical data. `tools/build_backbone.py` pulls every species,
+its type, dex number, and the in-game evolution chains from [PokéAPI](https://pokeapi.co)
+and emits a ready-to-edit CSV — so only the creative clade-nesting is left to do by hand.
+
+```bash
+python tools/build_backbone.py                         # Gen 1 (1–151), the default
+python tools/build_backbone.py --gen 1-3 --out data/nodes.csv
+python tools/build_backbone.py --all                   # whole National Dex
+python tools/build_backbone.py --families              # + cross-gen relatives (see below)
+python tools/build_backbone.py --art                   # use official artwork (see below)
+```
+
+### `--families`: include cross-generation relatives
+
+A Gen-1 Pokémon's evolution family can spill into later generations — Onix evolves
+into Steelix (Gen 2), Eevee gained new eeveelutions, and many Gen-1 species got
+baby pre-evolutions (Pichu, Cleffa, …). `--families` widens the scope to **every
+species in the selected range's evolution chains**, so those relatives come in now
+instead of forcing a redo later. The baby pre-evos correctly become the new roots
+of their lines (Pikachu descends from Pichu). The checked-in `data/gen1_backbone.csv`
+is built with `--gen 1 --families --art`.
+
+It emits two files: the backbone CSV, and a `forms_report.csv` logging how every
+non-default form was handled. Form rules (configurable by editing the script):
+
+- **Evolution chains** become literal `parent→child` edges (Charmander→Charmeleon→Charizard).
+- **Base stages** are emitted with a blank `parent` (they show up as roots until you
+  attach each lineage to a clade connector — that's the creative work left for you).
+- **Regional forms** (Alolan/Galarian/…) → separate nodes with their own reconstructed
+  evolution lines. Multiple coordinate breeds of a single non-evolving regional form
+  (Paldean Tauros's Combat/Blaze/Aqua) merge into one multi-sprite node.
+- **Mega / Gigantamax** → separate child nodes of their base species.
+- **Other alternate forms** (cosmetic, type/stat variants) → folded into the base node
+  as extra sprites (the `forms` column).
+- **Fusion forms** (Kyurem-Black, …) → a node carrying `fusion_parent` (dashed edge).
+
+PokéAPI responses are cached under `data/api_cache/`, so re-runs are instant and polite.
+A ready-made Gen 1 backbone is checked in at `data/gen1_backbone.csv`.
+
+### Official artwork instead of pixel sprites
+
+Pixel sprites are tiny and a few are missing/inconsistent. To use the high-res
+official artwork everywhere — without the full-size files eating disk — generate
+with `--art` and render with the official-artwork template + a size cap. The
+renderer **downscales and re-compresses each image as it caches it** (`--max-sprite-px`),
+so the whole Gen 1 cache is only ~6 MB instead of ~70 MB:
+
+```bash
+# 1. backbone with official-art URLs for the form nodes
+python tools/build_backbone.py --gen 1 --art --out data/gen1_backbone.csv
+
+# 2. render — note the official-artwork --url-template and --max-sprite-px,
+#    and a FRESH --cache-dir (dex sprites are cached by number, so reusing the
+#    pixel cache would silently serve the old pixel images)
+python src/render_tree.py data/gen1_backbone.csv out/gen1 \
+    --rankdir LR --max-sprite-px 160 --cache-dir data/art_cache \
+    --url-template "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{id}.png"
+```
+
+Lower `--max-sprite-px` (e.g. 120) or pass `--no-embed` if you want a smaller SVG.
+The checked-in `data/gen1_backbone.csv` already uses official-art URLs for its forms.
+
 Graphviz needs its **system binary** in addition to the Python package:
 
 - macOS: `brew install graphviz`
@@ -48,6 +112,10 @@ Graphviz needs its **system binary** in addition to the Python package:
 | `kind`   | `pokemon` (default) or `connector` (a clade junction, not a species) |
 | `dex`    | National Dex number → sprite auto-fetched and cached |
 | `sprite` | optional override: a full URL or a local filename (takes priority over `dex`) |
+| `forms`  | optional: extra sprite URLs/filenames, `\|`-separated → shown as additional sprites in the *same* node (multi-form species, e.g. Rotom's appliances) |
+| `fusion_parent` | optional: id of a *second* parent → drawn as a dashed "fusion" edge on top of the normal edge (e.g. `kyurem-black` ← `zekrom`) |
+
+The last two columns are optional; CSVs without them load exactly as before.
 
 ## Rendering options
 
@@ -75,7 +143,7 @@ data/                     sprite cache (gitignored except a .gitkeep)
 
 ## Roadmap
 
-- [ ] `tools/build_backbone.py` — pull the species list, types, dex numbers, and canonical
+- [x] `tools/build_backbone.py` — pull the species list, types, dex numbers, and canonical
       evolution chains from [PokéAPI](https://pokeapi.co) and emit a ready-to-edit CSV, so only
       the creative clade-nesting is left to do by hand.
 - [ ] `tools/validate.py` — standalone CLI validator (the browser tool already validates live).

@@ -193,8 +193,8 @@ flying:"#A98FF3",psychic:"#F95587",bug:"#A6B91A",rock:"#B6A136",ghost:"#735797",
 dragon:"#6F35FC",dark:"#705746",steel:"#B7B7CE",fairy:"#D685AD"};
 const DEFAULT_COLOR="#9DA0A8";
 const CONN_FILL="#EFEADC",CONN_BORDER="#B6BCC8",CONN_TEXT="#6b6150";
-const SPRITE_URL=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-const COLS=["id","label","type","parent","kind","dex","sprite"];
+const SPRITE_URL=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const COLS=["id","label","type","parent","kind","dex","sprite","forms","fusion_parent","sci"];
 
 /* ---- state ---- */
 let nodes=[];            // [{id,label,type,parent,kind,dex,sprite}]
@@ -247,6 +247,10 @@ function loadCSVText(text){
     kind:idx.kind>=0?((r[idx.kind]||'pokemon').trim()||'pokemon'):'pokemon',
     dex:idx.dex>=0?(r[idx.dex]||'').trim():'',
     sprite:idx.sprite>=0?(r[idx.sprite]||'').trim():'',
+    // preserved through round-trip (no dedicated form field yet)
+    forms:idx.forms>=0?(r[idx.forms]||'').trim():'',
+    fusion_parent:idx.fusion_parent>=0?(r[idx.fusion_parent]||'').trim():'',
+    sci:idx.sci>=0?(r[idx.sci]||'').trim():'',
   })).filter(n=>n.id);
   clearForm(); renderAll();
 }
@@ -284,11 +288,14 @@ function loadIntoForm(id){
 }
 function submitForm(e){
   e.preventDefault();
+  const prev = editingId ? byId(editingId) : null;   // carry over fields with no UI yet
   const v={
     id:$('#f_id').value.trim(), label:$('#f_label').value.trim(),
     type:$('#f_type').value.trim(), parent:$('#f_parent').value.trim(),
     kind:$('#f_kind').value.trim()||'pokemon', dex:$('#f_dex').value.trim(),
     sprite:$('#f_sprite').value.trim(),
+    forms: prev?(prev.forms||''):'', fusion_parent: prev?(prev.fusion_parent||''):'',
+    sci: prev?(prev.sci||''):'',
   };
   const err=$('#formErr');
   if(!v.id){err.textContent='id is required';return;}

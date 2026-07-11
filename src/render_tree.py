@@ -2,14 +2,22 @@
 """
 Build an aesthetically styled Pokemon phylogenetic tree from a parent-child CSV.
 
-CSV columns:  id, label, type, parent, kind, dex, sprite
-  - id:     unique key for the node
-  - label:  display name
-  - type:   drives node color (see TYPE_COLORS); ignored for connectors
-  - parent: id of the single parent node (blank for the root)
-  - kind:   'pokemon' (default) or 'connector' (structural junction, not a species)
-  - dex:    National Dex number -> sprite auto-fetched from the web and cached
-  - sprite: a local filename OR a full http(s) URL (overrides dex if both given)
+CSV columns:  id, label, type, parent, kind, dex, sprite, forms, fusion_parent
+  - id:            unique key for the node
+  - label:         display name
+  - type:          drives node color (see TYPE_COLORS); ignored for connectors
+  - parent:        id of the single parent node (blank for the root)
+  - kind:          'pokemon' (default) or 'connector' (structural junction)
+  - dex:           National Dex number -> sprite auto-fetched from the web and cached
+  - sprite:        a local filename OR a full http(s) URL (overrides dex if both given)
+  - forms:         (optional) extra sprite URLs/filenames, pipe-separated; shown as
+                   additional sprites in the SAME node, after the primary one. Used
+                   for multi-form species (e.g. Rotom's appliances all in one node).
+  - fusion_parent: (optional) id of a SECOND parent; drawn as a dashed "fusion" edge
+                   in addition to the normal parent edge (e.g. Kyurem-Black <- Zekrom).
+  - sci:           (optional) scientific name; the matching prefix of `label` is
+                   italicized in the render (taxonomic convention), e.g. label
+                   "Felidae (Cats)" + sci "Felidae" -> *Felidae* (Cats).
 
 Sprite resolution for a pokemon node, in order:
   1. sprite is a URL          -> fetch + cache
@@ -45,6 +53,7 @@ TYPE_COLORS = {
 }
 DEFAULT_COLOR = "#9DA0A8"
 CONN_FILL, CONN_BORDER, CONN_TEXT = "#F0F1F4", "#B6BCC8", "#5A6472"
+FUSION_EDGE_COLOR = "#C58BD0"   # dashed second-parent (fusion) edges
 SPRITE_BOX = 60
 
 # Pixel sprites by dex number. For high-res official art, swap to:
@@ -64,13 +73,34 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def sprite_html(path: str, label: str, fontcolor: str) -> str:
+def label_markup(n) -> str:
+    """HTML-label fragment for a node's caption, italicizing the scientific-name
+    prefix (taxonomic convention). 'Felidae (Cats)' with sci 'Felidae' becomes
+    <I>Felidae</I> (Cats); 'Homo sapiens' becomes fully italic; plain common
+    names stay roman."""
+    label = n["label"]
+    sci = n.get("sci", "")
+    if sci and label.startswith(sci):
+        return f"<I>{esc(sci)}</I>{esc(label[len(sci):])}"
+    return esc(label)
+
+
+def sprite_html(paths, label_html: str, fontcolor: str) -> str:
+    """One node label: a row of one-or-more sprites above the caption. Passing a
+    single path renders exactly as before; multiple paths (a multi-form species)
+    sit side by side. `label_html` is a pre-built HTML fragment (see label_markup)."""
+    cells = "".join(
+        f'<TD FIXEDSIZE="TRUE" WIDTH="{SPRITE_BOX}" HEIGHT="{SPRITE_BOX}">'
+        f'<IMG SCALE="TRUE" SRC="{p}"/></TD>'
+        for p in paths
+    )
+    span = len(paths)
     return (
         "<"
         '<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">'
-        f'<TR><TD FIXEDSIZE="TRUE" WIDTH="{SPRITE_BOX}" HEIGHT="{SPRITE_BOX}">'
-        f'<IMG SCALE="TRUE" SRC="{path}"/></TD></TR>'
-        f'<TR><TD><FONT COLOR="{fontcolor}" POINT-SIZE="13">{esc(label)}</FONT></TD></TR>'
+        f"<TR>{cells}</TR>"
+        f'<TR><TD COLSPAN="{span}"><FONT COLOR="{fontcolor}" POINT-SIZE="13">'
+        f"{label_html}</FONT></TD></TR>"
         "</TABLE>>"
     )
 
@@ -129,6 +159,30 @@ def resolve_sprite(n, sprites_dir, cache_dir, url_template, max_px):
     return None, False
 
 
+def resolve_sprites(n, sprites_dir, cache_dir, url_template, max_px):
+    """Resolve the primary sprite plus any `forms` extras into an ordered list of
+    absolute paths. Returns (paths, was_requested). `was_requested` reflects the
+    primary sprite (so a node that asked for one but got none still warns)."""
+    paths = []
+    primary, requested = resolve_sprite(n, sprites_dir, cache_dir, url_template, max_px)
+    if primary:
+        paths.append(primary)
+    for ref in (n.get("forms") or "").split("|"):
+        ref = ref.strip()
+        if not ref:
+            continue
+        if ref.startswith("http://") or ref.startswith("https://"):
+            p = fetch_to_cache(ref, cache_dir, max_px=max_px)
+        else:
+            cand = os.path.join(sprites_dir, ref)
+            p = cand if os.path.isfile(cand) else None
+        if p:
+            paths.append(os.path.abspath(p))
+        else:
+            print(f"  ! form sprite unavailable for '{n['id']}': {ref}", file=sys.stderr)
+    return paths, requested
+
+
 def load_nodes(path):
     out = []
     with open(path, newline="", encoding="utf-8") as f:
@@ -141,7 +195,14 @@ def load_nodes(path):
                 "kind": (row.get("kind", "") or "pokemon").strip().lower(),
                 "dex": row.get("dex", "").strip(),
                 "sprite": row.get("sprite", "").strip(),
+                "forms": row.get("forms", "").strip(),
+                "fusion_parent": row.get("fusion_parent", "").strip(),
+                "sci": row.get("sci", "").strip(),
+                "ord": row.get("ord", "").strip(),
             })
+    # honour explicit sibling ordering: a stable sort by "ord" (default 0) reorders
+    # each parent's child edges (dot lays siblings out in edge-declaration order).
+    out.sort(key=lambda n: int(n["ord"] or 0))
     return out
 
 
@@ -155,24 +216,27 @@ def build(nodes, out_base, rankdir, sprites_dir, cache_dir, url_template, embed,
 
     for n in nodes:
         if n["kind"] == "connector":
-            g.node(n["id"], label=n["label"], shape="ellipse", style="filled,dashed",
-                   fillcolor=CONN_FILL, color=CONN_BORDER, fontcolor=CONN_TEXT,
-                   fontname="Helvetica-Oblique", fontsize="12", penwidth="1.3")
+            # HTML label so the scientific name italicizes; common name stays roman.
+            clabel = f'<<FONT COLOR="{CONN_TEXT}" POINT-SIZE="12">{label_markup(n)}</FONT>>'
+            g.node(n["id"], label=clabel, shape="ellipse", style="filled,dashed",
+                   fillcolor=CONN_FILL, color=CONN_BORDER,
+                   fontname="Helvetica", penwidth="1.3")
             continue
 
         fill = TYPE_COLORS.get(n["type"], DEFAULT_COLOR)
         fontcolor = text_color_for(fill)
-        path, requested = resolve_sprite(n, sprites_dir, cache_dir, url_template, max_px)
+        paths, requested = resolve_sprites(n, sprites_dir, cache_dir, url_template, max_px)
 
-        if path:
-            g.node(n["id"], label=sprite_html(path, n["label"], fontcolor),
+        if paths:
+            g.node(n["id"], label=sprite_html(paths, label_markup(n), fontcolor),
                    shape="box", style="rounded,filled", fillcolor=fill, color=fill)
         else:
             if requested:
                 print(f"  ! sprite unavailable for '{n['id']}' (name-only)",
                       file=sys.stderr)
-            g.node(n["id"], label=n["label"], shape="box", style="rounded,filled",
-                   fillcolor=fill, color=fill, fontcolor=fontcolor)
+            box = f'<<FONT COLOR="{fontcolor}">{label_markup(n)}</FONT>>'
+            g.node(n["id"], label=box, shape="box", style="rounded,filled",
+                   fillcolor=fill, color=fill)
 
     ids = {n["id"] for n in nodes}
     for n in nodes:
@@ -181,6 +245,18 @@ def build(nodes, out_base, rankdir, sprites_dir, cache_dir, url_template, embed,
                 print(f"  ! '{n['id']}' has unknown parent '{n['parent']}'", file=sys.stderr)
                 continue
             g.edge(n["parent"], n["id"])
+
+    # Fusion edges: a dashed second-parent link (e.g. Kyurem-Black <- Zekrom),
+    # drawn on top of the normal evolution edge. constraint=false keeps it from
+    # distorting the main tree's rank layout.
+    for n in nodes:
+        fp = n.get("fusion_parent")
+        if fp:
+            if fp not in ids:
+                print(f"  ! '{n['id']}' has unknown fusion_parent '{fp}'", file=sys.stderr)
+                continue
+            g.edge(fp, n["id"], style="dashed", color=FUSION_EDGE_COLOR,
+                   penwidth="1.6", constraint="false")
 
     g.render(out_base, cleanup=True)
     g.format = "png"

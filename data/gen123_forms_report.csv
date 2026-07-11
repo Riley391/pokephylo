@@ -1,0 +1,137 @@
+base_species,form,classification,type,sprite,handling
+absol,absol-mega,mega,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10057.png,separate child node
+absol,absol-mega-z,mega,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10307.png,separate child node
+aerodactyl,aerodactyl-mega,mega,rock,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10042.png,separate child node
+aggron,aggron-mega,mega,steel,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10053.png,separate child node
+alakazam,alakazam-mega,mega,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10037.png,separate child node
+altaria,altaria-mega,mega,dragon,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10067.png,separate child node
+ampharos,ampharos-mega,mega,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10045.png,separate child node
+banette,banette-mega,mega,ghost,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10056.png,separate child node
+beedrill,beedrill-mega,mega,bug,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10090.png,separate child node
+blastoise,blastoise-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10036.png,separate child node
+blastoise,blastoise-gmax,gmax,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10197.png,separate child node
+blaziken,blaziken-mega,mega,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10050.png,separate child node
+butterfree,butterfree-gmax,gmax,bug,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10198.png,separate child node
+camerupt,camerupt-mega,mega,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10087.png,separate child node
+castform,castform-sunny,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10013.png,sprite folded into base node
+castform,castform-rainy,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10014.png,sprite folded into base node
+castform,castform-snowy,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10015.png,sprite folded into base node
+charizard,charizard-mega-x,mega,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10034.png,separate child node
+charizard,charizard-mega-y,mega,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10035.png,separate child node
+charizard,charizard-gmax,gmax,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10196.png,separate child node
+chimecho,chimecho-mega,mega,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10306.png,separate child node
+clefable,clefable-mega,mega,fairy,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10278.png,separate child node
+deoxys,deoxys-attack,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10001.png,sprite folded into base node
+deoxys,deoxys-defense,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10002.png,sprite folded into base node
+deoxys,deoxys-speed,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10003.png,sprite folded into base node
+dragonite,dragonite-mega,mega,dragon,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10281.png,separate child node
+dudunsparce,dudunsparce-three-segment,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10255.png,sprite folded into base node
+eevee,eevee-starter,skip,,,skipped (cosmetic/promo form)
+eevee,eevee-gmax,gmax,normal,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10205.png,separate child node
+feraligatr,feraligatr-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10283.png,separate child node
+froslass,froslass-mega,mega,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10285.png,separate child node
+gallade,gallade-mega,mega,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10068.png,separate child node
+gardevoir,gardevoir-mega,mega,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10051.png,separate child node
+gengar,gengar-mega,mega,ghost,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10038.png,separate child node
+gengar,gengar-gmax,gmax,ghost,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10202.png,separate child node
+glalie,glalie-mega,mega,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10074.png,separate child node
+groudon,groudon-primal,primal,ground,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10078.png,ancestral node; groudon now descends from it
+gyarados,gyarados-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10041.png,separate child node
+heracross,heracross-mega,mega,bug,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10047.png,separate child node
+houndoom,houndoom-mega,mega,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10048.png,separate child node
+kangaskhan,kangaskhan-mega,mega,normal,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10039.png,separate child node
+kingler,kingler-gmax,gmax,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10203.png,separate child node
+kyogre,kyogre-primal,primal,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10077.png,ancestral node; kyogre now descends from it
+lapras,lapras-gmax,gmax,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10204.png,separate child node
+latias,latias-mega,mega,dragon,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10062.png,separate child node
+latios,latios-mega,mega,dragon,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10063.png,separate child node
+machamp,machamp-gmax,gmax,fighting,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10201.png,separate child node
+manectric,manectric-mega,mega,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10055.png,separate child node
+marowak,marowak-totem,skip,,,skipped (Totem size variant)
+mawile,mawile-mega,mega,steel,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10052.png,separate child node
+medicham,medicham-mega,mega,fighting,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10054.png,separate child node
+meganium,meganium-mega,mega,grass,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10282.png,separate child node
+meowth,meowth-gmax,gmax,normal,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10200.png,separate child node
+metagross,metagross-mega,mega,steel,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10076.png,separate child node
+mewtwo,mewtwo-mega-x,mega,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10043.png,separate child node
+mewtwo,mewtwo-mega-y,mega,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10044.png,separate child node
+pidgeot,pidgeot-mega,mega,normal,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10073.png,separate child node
+pikachu,pikachu-rock-star,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-belle,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-pop-star,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-phd,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-libre,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-cosplay,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-original-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-hoenn-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-sinnoh-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-unova-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-kalos-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-alola-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-partner-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-starter,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-world-cap,skip,,,skipped (cosmetic/promo form)
+pikachu,pikachu-gmax,gmax,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10199.png,separate child node
+pinsir,pinsir-mega,mega,bug,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10040.png,separate child node
+raichu,raichu-mega-x,mega,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10304.png,separate child node
+raichu,raichu-mega-y,mega,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10305.png,separate child node
+raticate,raticate-totem-alola,skip,,,skipped (Totem size variant)
+rayquaza,rayquaza-mega,mega,dragon,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png,separate child node
+sableye,sableye-mega,mega,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10066.png,separate child node
+salamence,salamence-mega,mega,dragon,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10089.png,separate child node
+sceptile,sceptile-mega,mega,grass,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10065.png,separate child node
+scizor,scizor-mega,mega,bug,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10046.png,separate child node
+sharpedo,sharpedo-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10070.png,separate child node
+skarmory,skarmory-mega,mega,steel,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10284.png,separate child node
+slowbro,slowbro-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10071.png,separate child node
+snorlax,snorlax-gmax,gmax,normal,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10206.png,separate child node
+starmie,starmie-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10280.png,separate child node
+steelix,steelix-mega,mega,steel,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10072.png,separate child node
+swampert,swampert-mega,mega,water,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10064.png,separate child node
+tyranitar,tyranitar-mega,mega,rock,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10049.png,separate child node
+ursaluna,ursaluna-bloodmoon,other,,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10272.png,sprite folded into base node
+venusaur,venusaur-mega,mega,grass,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10033.png,separate child node
+venusaur,venusaur-gmax,gmax,grass,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10195.png,separate child node
+victreebel,victreebel-mega,mega,grass,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10279.png,separate child node
+arcanine,arcanine-hisui,regional,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10230.png,regional node (parent=growlithe-hisui via regional pre-evo)
+articuno,articuno-galar,regional,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10169.png,regional node (ROOT — attach by hand)
+corsola,corsola-galar,regional,ghost,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10173.png,regional node (ROOT — attach by hand)
+diglett,diglett-alola,regional,ground,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10105.png,regional node (ROOT — attach by hand)
+dugtrio,dugtrio-alola,regional,ground,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10106.png,regional node (parent=diglett-alola via regional pre-evo)
+electrode,electrode-hisui,regional,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10232.png,regional node (parent=voltorb-hisui via regional pre-evo)
+exeggutor,exeggutor-alola,regional,grass,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10114.png,regional node (parent=exeggcute via regular pre-evo (no regional pre-evo))
+farfetchd,farfetchd-galar,regional,fighting,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10166.png,regional node (ROOT — attach by hand)
+geodude,geodude-alola,regional,rock,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10109.png,regional node (ROOT — attach by hand)
+golem,golem-alola,regional,rock,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10111.png,regional node (parent=graveler-alola via regional pre-evo)
+graveler,graveler-alola,regional,rock,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10110.png,regional node (parent=geodude-alola via regional pre-evo)
+grimer,grimer-alola,regional,poison,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10112.png,regional node (ROOT — attach by hand)
+growlithe,growlithe-hisui,regional,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10229.png,regional node (ROOT — attach by hand)
+linoone,linoone-galar,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10175.png,regional node (parent=zigzagoon-galar via regional pre-evo)
+marowak,marowak-alola,regional,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10115.png,regional node (parent=cubone via regular pre-evo (no regional pre-evo))
+meowth,meowth-alola,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10107.png,regional node (ROOT — attach by hand)
+meowth,meowth-galar,regional,steel,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10161.png,regional node (ROOT — attach by hand)
+moltres,moltres-galar,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10171.png,regional node (ROOT — attach by hand)
+mr-mime,mr-mime-galar,regional,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10168.png,regional node (parent=mime-jr via regular pre-evo (no regional pre-evo))
+muk,muk-alola,regional,poison,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10113.png,regional node (parent=grimer-alola via regional pre-evo)
+ninetales,ninetales-alola,regional,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png,regional node (parent=vulpix-alola via regional pre-evo)
+persian,persian-alola,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10108.png,regional node (parent=meowth-alola via regional pre-evo)
+ponyta,ponyta-galar,regional,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10162.png,regional node (ROOT — attach by hand)
+qwilfish,qwilfish-hisui,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10234.png,regional node (ROOT — attach by hand)
+raichu,raichu-alola,regional,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10100.png,regional node (parent=pikachu via regular pre-evo (no regional pre-evo))
+rapidash,rapidash-galar,regional,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10163.png,regional node (parent=ponyta-galar via regional pre-evo)
+raticate,raticate-alola,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10092.png,regional node (parent=rattata-alola via regional pre-evo)
+rattata,rattata-alola,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10091.png,regional node (ROOT — attach by hand)
+sandshrew,sandshrew-alola,regional,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10101.png,regional node (ROOT — attach by hand)
+sandslash,sandslash-alola,regional,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10102.png,regional node (parent=sandshrew-alola via regional pre-evo)
+slowbro,slowbro-galar,regional,poison,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10165.png,regional node (parent=slowpoke-galar via regional pre-evo)
+slowking,slowking-galar,regional,poison,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10172.png,regional node (parent=slowpoke-galar via regional pre-evo)
+slowpoke,slowpoke-galar,regional,psychic,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10164.png,regional node (ROOT — attach by hand)
+sneasel,sneasel-hisui,regional,fighting,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10235.png,regional node (ROOT — attach by hand)
+tauros,tauros-paldea-combat-breed|tauros-paldea-blaze-breed|tauros-paldea-aqua-breed,regional,fighting,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10250.png,merged 3 breeds into one node 'tauros-paldea' (ROOT — attach by hand)
+typhlosion,typhlosion-hisui,regional,fire,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10233.png,regional node (parent=quilava via regular pre-evo (no regional pre-evo))
+voltorb,voltorb-hisui,regional,electric,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10231.png,regional node (ROOT — attach by hand)
+vulpix,vulpix-alola,regional,ice,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10103.png,regional node (ROOT — attach by hand)
+weezing,weezing-galar,regional,poison,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10167.png,regional node (parent=koffing via regular pre-evo (no regional pre-evo))
+wooper,wooper-paldea,regional,poison,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10253.png,regional node (ROOT — attach by hand)
+zapdos,zapdos-galar,regional,fighting,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10170.png,regional node (ROOT — attach by hand)
+zigzagoon,zigzagoon-galar,regional,dark,https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10174.png,regional node (ROOT — attach by hand)

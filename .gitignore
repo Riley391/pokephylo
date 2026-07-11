@@ -2,6 +2,9 @@
 data/sprite_cache/
 !data/sprite_cache/.gitkeep
 
+# PokéAPI response cache (build_backbone.py) — regenerated on demand
+data/api_cache/
+
 # Rendered output
 out/
 *.png
@@ -20,3 +23,9 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# Art cache (render_tree.py) — regenerated on demand
+data/art_cache/
+
+# Claude Code local config
+.claude/
