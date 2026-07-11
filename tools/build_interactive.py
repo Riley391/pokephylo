@@ -110,7 +110,27 @@ const g = svg.append("g");                 // zoom/pan target
 const inner = g.append("g");               // centering for the focused subtree
 const gLink = inner.append("g");           // links layer (always behind)
 const gNode = inner.append("g");           // nodes layer (always on top)
-svg.call(d3.zoom().scaleExtent([0.15, 3]).on("zoom", e => g.attr("transform", e.transform)));
+const zoom = d3.zoom().scaleExtent([0.15, 3]).on("zoom", e => g.attr("transform", e.transform));
+svg.call(zoom);
+
+// zoom-to-fit: frame the current subtree in the viewport (instant on first load,
+// animated on re-root, and re-fit on window resize — makes mobile/desktop sane).
+let curExt = null, _didRender = false;
+function fit(dur){
+  if(!curExt) return;
+  const el = svg.node();
+  const W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
+  const {x0,x1,y1,innerTx,innerTy} = curExt;
+  const leftPad=30, rightPad=290, topInset=52, padX=28, padTop=16, padBot=26;
+  const cx0=-leftPad+innerTx, cx1=y1+rightPad+innerTx, cy0=x0+innerTy, cy1=x1+innerTy;
+  const cw=cx1-cx0, ch=cy1-cy0;
+  let k=Math.min((W-2*padX)/cw,(H-topInset-padTop-padBot)/ch);
+  k=Math.max(0.15,Math.min(k,1.4));
+  const tx=(W-k*cw)/2-k*cx0, ty=topInset+padTop+(H-topInset-padTop-padBot-k*ch)/2-k*cy0;
+  const tr=d3.zoomIdentity.translate(tx,ty).scale(k);
+  (dur?svg.transition().duration(dur):svg).call(zoom.transform,tr);
+}
+let _rz; addEventListener("resize",()=>{clearTimeout(_rz);_rz=setTimeout(()=>fit(0),150);});
 
 function fromHash(){ const h = decodeURIComponent((location.hash||"").slice(1)); return (h && byId[h]) ? h : DATA.id; }
 let focusId = fromHash();
@@ -129,6 +149,8 @@ function render(){
   d3.tree().nodeSize([dx, dy])(root);
   let x0=Infinity, x1=-Infinity;
   root.each(d => { if(d.x>x1)x1=d.x; if(d.x<x0)x0=d.x; });
+  let y1=0; root.each(d => { if(d.y>y1)y1=d.y; });
+  curExt = {x0, x1, y1, innerTx:140, innerTy:-x0+80};
 
   inner.transition().duration(400).attr("transform", `translate(140, ${-x0 + 80})`);
 
@@ -178,6 +200,9 @@ function render(){
     const n = byId[id];
     cr.append("span").text(n.sci || n.name.split(" (")[0]).on("click", () => setFocus(id));
   });
+
+  fit(_didRender ? 400 : 0);
+  _didRender = true;
 }
 
 d3.select("#search").on("keydown", function(e){
